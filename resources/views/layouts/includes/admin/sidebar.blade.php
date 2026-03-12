@@ -6,47 +6,45 @@
             'href' => route('admin.dashboard'),
             'active' => request()->routeIs('admin.dashboard'),
         ],
-       /*  [
+         [
             'header' => 'Gestion',
-        ], */
+        ],
          [
             'icon' => 'fa-solid fa-shield-halved',
             'name' => 'Roles y Permisos',
-            'active' => request()->routeIs('admin.dashboard'),
-
-            /* 'href' => route('admin.roles.index'),
-             'active' => request()->routeIs('admin.roles.*'), */
+            'href' => route('admin.roles.index'),
+            'active' => request()->routeIs('admin.roles.*'),
         ],
-       /* [
+        [
             'icon' => 'fa-solid fa-users',
             'name' => 'Usuarios',
-            /* 'href' => route('admin.users.index'),
-           /*  'active' => request()->routeIs('admin.users.*'),
-        ],/*
-      /*  [
+             'href' => route('admin.users.index'),
+            'active' => request()->routeIs('admin.users.*'),
+        ],
+        [
             'icon' => 'fa-solid fa-user-injured',
-            'name' => 'Plantilla',
-            /* 'href' => route('admin.plantillas.index'),
-            /* 'active' => request()->routeIs('admin.plantillas.*'),
+            'name' => 'Plantilla de trabajadores',
+            'href' => route('admin.plantillas.index'),
+            'active' => request()->routeIs('admin.plantillas.*'),
         ],
         [
             'icon' => 'fa-solid fa-user-doctor',
             'name' => 'Funcionarios',
-            /* 'href' => route('admin.funcionarios.index'),
-            /* 'active' => request()->routeIs('admin.funcionarios.*'),
+            'href' => route('admin.funcionarios.index'),
+            'active' => request()->routeIs('admin.funcionarios.*'),
         ],
         [
             'icon' => 'fa-solid fa-calendar-check',
             'name' => 'Citas Funcionarios',
-           /* 'href' => route('admin.appointments.index'),
-            /* 'active' => request()->routeIs('admin.appointments.*'),
+            'href' => route('admin.appointments.index'),
+            'active' => request()->routeIs('admin.appointments.*'),
         ],
         [
             'icon' => 'fa-solid fa-calendar-days',
             'name' => 'Calendario',
-           /*  'href' => route('admin.calendar.index'), */
-        /* 'active' => request()->routeIs('admin.calendar.*'),
-     ],*/
+            'href' => route('admin.calendar.index'),
+         'active' => request()->routeIs('admin.calendar.*'),
+     ],
     ];
 @endphp
 
@@ -64,7 +62,7 @@
                 @else
                     @isset($link['submenu'])
                         <button type="button"
-                                class="flex items-center w-full p-2 text-base text-gray-900 transition duration-75 rounded-lg group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700"
+                                class="flex items-center w-full p-2 text-base text-gray-900 transition duration-75 rounded-lg group hover:bg-gray-100"
                                 aria-controls="dropdown-example" data-collapse-toggle="dropdown-example">
                                  <span class="w-6 h-6 inline-flex justify-center items-center">
                                     <i class="{{ $link['icon'] }}"></i>
@@ -80,7 +78,7 @@
                                 @foreach ($link['submenu'] as $item)
                                     <li>
                                         <a href="{{ $item['href'] }}"
-                                            class="flex items-center w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-11 group hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700">{{ $item['name'] }}</a>
+                                            class="flex items-center w-full p-2 text-gray-900 transition duration-75 rounded-lg pl-11 group hover:bg-gray-100">{{ $item['name'] }}</a>
                                     </li>
                                 @endforeach
 

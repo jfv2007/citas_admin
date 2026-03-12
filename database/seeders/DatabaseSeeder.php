@@ -17,9 +17,28 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+             BloodTypeSeeder::class,
+            PermissionSeeder::class,
+
+            CentroSeeder::class,
+            DeptoSeeder::class,
+            EstadoSeeder::class,
+            CiudadSeeder::class,
+            RoleSeeder::class,
+            UserSeeder::class,
+            PuestoSeeder::class,
+
         ]);
+
+        User::factory()->create([
+            'name' => 'Jesus Feria',
+             'ficha' => '454455',
+            'email' => 'jfv6@hotmail.com',
+            'password' => bcrypt('12345678'),
+            /* 'dni' => 'Oficial Mayor', */
+             'phone' => '600123456',
+            'address' => 'Calle Falsa 123',
+        ])->assignRole('admin');
     }
 }
